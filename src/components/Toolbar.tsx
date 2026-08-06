@@ -8,6 +8,7 @@ import {
   type FontSizePx,
 } from '../lib/fontSizes'
 import { DEFAULT_NOTE_FONT } from '../lib/systemFonts'
+import { BulletMenu } from './BulletMenu'
 import { FontMenu } from './FontMenu'
 import { SizeMenu } from './SizeMenu'
 
@@ -183,13 +184,7 @@ export function Toolbar({ editor }: ToolbarProps) {
       <div className="toolbar-divider" />
 
       <div className="toolbar-group">
-        <ToolbarButton
-          label="Bullet list"
-          active={editor.isActive('bulletList')}
-          onClick={() => editor.chain().focus().toggleBulletList().run()}
-        >
-          <BulletIcon />
-        </ToolbarButton>
+        <BulletMenu editor={editor} />
         <ToolbarButton
           label="Numbered list"
           active={editor.isActive('orderedList')}
@@ -305,17 +300,6 @@ function RedoIcon() {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-    </svg>
-  )
-}
-
-function BulletIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="5" cy="7" r="1.5" fill="currentColor" />
-      <circle cx="5" cy="12" r="1.5" fill="currentColor" />
-      <circle cx="5" cy="17" r="1.5" fill="currentColor" />
-      <path d="M10 7h10M10 12h10M10 17h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
     </svg>
   )
 }

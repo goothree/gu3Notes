@@ -9,6 +9,7 @@ import Placeholder from '@tiptap/extension-placeholder'
 import { useEffect, useRef } from 'react'
 import type { Note } from '../types'
 import { FontSize } from '../extensions/FontSize'
+import { StyledBulletList } from '../extensions/StyledBulletList'
 import { Toolbar } from './Toolbar'
 
 interface NoteEditorProps {
@@ -26,7 +27,9 @@ export function NoteEditor({ note, onChange }: NoteEditorProps) {
     extensions: [
       StarterKit.configure({
         heading: { levels: [1, 2, 3] },
+        bulletList: false,
       }),
+      StyledBulletList,
       TextStyle,
       Color,
       FontFamily,

@@ -38,7 +38,7 @@ If Cloudflare’s own Deployments list never shows new builds after a Git push, 
 - Rich text editing powered by TipTap
 - Font & size toolbar controls (apply to selection / typed text; system fonts)
 - Text color and multicolor highlight
-- Bullet and numbered lists
+- Bullet and numbered lists (bullet styles with a remembered default)
 - Bold, italic, underline, strikethrough
 - Headings and blockquotes
 - Local persistence via `localStorage`
