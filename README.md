@@ -2,32 +2,23 @@
 
 A rich note-taking app with full text editing — character colors, highlights, bullets, headings, and more. Notes are saved in your browser.
 
-## Hosting (Cloudflare Pages)
+## Hosting (Cloudflare)
 
-Same model as theguthries: **no build step** — Cloudflare just publishes the `docs/` folder.
+Cloudflare’s create form now looks like **Workers Builds** (Build command / Deploy command). Use these exact values:
 
-### Connect / fix the project
+| Field | Value |
+| --- | --- |
+| **Project Name** | `gu3notes` |
+| **Build Command** | `npm ci` |
+| **Deploy Command** | `npx wrangler pages deploy docs --project-name=gu3notes` |
+| **Non-production Branch Deploy Command** | `npx wrangler pages deploy docs --project-name=gu3notes` |
+| **Path** | leave blank |
+| **API Token** | leave Cloudflare’s default (don’t create a new one unless it asks) |
+| **Variable Name / Value** | leave empty |
 
-1. [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → your **gu3Notes** project  
-2. **Settings → Builds & deployments → Build configurations → Edit**  
-3. Set exactly:
-   - **Framework preset:** `None`
-   - **Build command:** *(leave empty)*
-   - **Build output directory:** `docs`
-   - **Root directory:** *(leave empty)*
-4. **Save** → **Deployments → Retry deployment** (or create a new deployment)
+Then deploy. You should get a `*.pages.dev` URL.
 
-You should get `https://gu3notes.pages.dev` in about a minute.
-
-### After changing the app
-
-Rebuild and refresh `docs/` on `main`:
-
-```bash
-npm run build
-rm -rf docs && mkdir docs && cp -a dist/. docs/ && cp docs/index.html docs/404.html
-printf '/*    /index.html   200\n' > docs/_redirects
-```
+Site files are already in the `docs/` folder (same idea as theguthries’ static publish).
 
 ## Features
 
@@ -52,5 +43,7 @@ npm run dev
 
 ```bash
 npm run build
-npm run preview
+# refresh docs/ for Cloudflare:
+rm -rf docs && mkdir docs && cp -a dist/. docs/ && cp docs/index.html docs/404.html
+printf '/*    /index.html   200\n' > docs/_redirects
 ```
