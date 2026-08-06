@@ -4,19 +4,27 @@ A rich note-taking app with full text editing — character colors, highlights, 
 
 ## Hosting (Cloudflare Pages)
 
-Same approach as [theguthries](https://goothree.github.io/theguthries/):
+Same approach as theguthries — usually deploys in under a minute.
 
 1. Open [dash.cloudflare.com](https://dash.cloudflare.com)
 2. **Workers & Pages** → **Create** → **Pages** → **Connect to Git**
-3. Select the `gu3Notes` repo
+3. Select the **gu3Notes** repo
 4. Build settings:
-   - **Framework preset:** Vite
+   - **Framework preset:** Vite (or None)
    - **Build command:** `npm run build`
    - **Build output directory:** `dist`
-   - **Node version:** `24`
-5. **Save and Deploy**
+   - **Root directory:** `/` (leave blank)
+5. Under **Environment variables** (Production), add:
+   - `NODE_VERSION` = `22`
+6. **Save and Deploy**
 
-You’ll get a URL like `https://gu3notes.pages.dev` in about a minute. Every push to `main` redeploys automatically.
+You should get a URL like `https://gu3notes.pages.dev`.
+
+### If a deploy fails
+Open the failed build → **View build log**. Common fixes:
+- Set `NODE_VERSION=22` (do not leave Cloudflare on Node 18)
+- Confirm output directory is exactly `dist`
+- Retry deploy after this repo’s latest `main` is connected
 
 ## Features
 
