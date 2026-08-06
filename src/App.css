@@ -12,7 +12,7 @@
   gap: 1rem;
   padding: 1.25rem 1rem 1rem;
   border-right: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(255, 252, 247, 0.92), rgba(243, 239, 228, 0.85));
+  background: var(--sidebar-bg);
   backdrop-filter: blur(10px);
   overflow: hidden;
 }
@@ -43,10 +43,10 @@
   top: 0.7rem;
   height: 0.28rem;
   border-radius: 999px;
-  background: rgba(255, 252, 247, 0.9);
+  background: var(--brand-line);
   box-shadow:
-    0 0.4rem 0 rgba(255, 252, 247, 0.7),
-    0 0.8rem 0 rgba(255, 252, 247, 0.45);
+    0 0.4rem 0 color-mix(in srgb, var(--brand-line) 78%, transparent),
+    0 0.8rem 0 color-mix(in srgb, var(--brand-line) 50%, transparent);
 }
 
 .brand-name {
@@ -80,7 +80,7 @@
   border: none;
   border-radius: 999px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-weight: 600;
   cursor: pointer;
   transition: background 0.18s ease, transform 0.18s ease;
@@ -100,15 +100,15 @@
   padding: 0.65rem 0.85rem;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.65);
+  background: var(--surface);
   color: var(--ink);
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .search-field input:focus {
-  border-color: rgba(15, 118, 110, 0.45);
-  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 .note-list {
@@ -142,12 +142,12 @@
 }
 
 .note-item:hover {
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--surface-muted);
 }
 
 .note-item.is-active {
-  background: rgba(255, 255, 255, 0.8);
-  border-color: rgba(15, 118, 110, 0.18);
+  background: var(--surface-strong);
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
   box-shadow: var(--shadow);
 }
 
@@ -242,7 +242,7 @@
 }
 
 .note-title::placeholder {
-  color: #a8a29e;
+  color: var(--placeholder);
 }
 
 /* ——— Toolbar ——— */
@@ -253,7 +253,7 @@
   gap: 0.35rem 0.45rem;
   padding: 0.55rem 0.85rem;
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(247, 243, 235, 0.55));
+  background: var(--toolbar-bg);
 }
 
 .toolbar-group {
@@ -303,7 +303,7 @@
   overflow-y: auto;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: rgba(255, 252, 247, 0.98);
+  background: var(--menu-bg);
   box-shadow: var(--shadow);
 }
 
@@ -322,7 +322,7 @@
 }
 
 .font-menu-item:hover {
-  background: rgba(15, 118, 110, 0.08);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 .font-menu-item.is-selected {
@@ -355,7 +355,7 @@
 
 .bullet-menu-split:hover .bullet-menu-chevron,
 .bullet-menu-chevron.is-active {
-  border-left-color: rgba(15, 118, 110, 0.15);
+  border-left-color: color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 .bullet-menu-preview {
@@ -445,13 +445,13 @@
 }
 
 .toolbar-btn:hover:not(:disabled) {
-  background: rgba(15, 118, 110, 0.08);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
   color: var(--ink);
 }
 
 .toolbar-btn.is-active {
   background: var(--accent-soft);
-  border-color: rgba(15, 118, 110, 0.2);
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
   color: var(--accent-deep);
 }
 
@@ -498,8 +498,8 @@
   width: 1.15rem;
   height: 1.15rem;
   border-radius: 999px;
-  border: 2px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 0 0 1px rgba(28, 25, 23, 0.18);
+  border: 2px solid var(--swatch-ring);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent);
   cursor: pointer;
   padding: 0;
   transition: transform 0.12s ease;
@@ -511,8 +511,8 @@
 
 .swatch.is-active {
   box-shadow:
-    0 0 0 1px rgba(28, 25, 23, 0.18),
-    0 0 0 3px rgba(15, 118, 110, 0.35);
+    0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 .highlight-swatch {
@@ -629,7 +629,7 @@
   float: left;
   height: 0;
   pointer-events: none;
-  color: #a8a29e;
+  color: var(--placeholder);
   font-style: italic;
 }
 
@@ -665,7 +665,7 @@
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(28, 25, 23, 0.35);
+    background: color-mix(in srgb, var(--ink) 35%, transparent);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.25s ease;
@@ -687,7 +687,7 @@
     margin-bottom: 0.75rem;
     border: 1px solid var(--line);
     border-radius: 10px;
-    background: rgba(255, 252, 247, 0.85);
+    background: var(--menu-bg);
     cursor: pointer;
     padding: 0.55rem;
   }

@@ -43,6 +43,7 @@ If Cloudflare’s own Deployments list never shows new builds after a Git push, 
 - Headings and blockquotes
 - Local persistence via `localStorage`
 - Responsive layout (sidebar drawer on mobile)
+- Follows system light / dark appearance
 
 ## Develop
 
