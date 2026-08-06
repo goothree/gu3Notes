@@ -1,4 +1,4 @@
-import { wrappingInputRule } from '@tiptap/core'
+import { findParentNode, wrappingInputRule } from '@tiptap/core'
 import { BulletList, bulletListInputRegex } from '@tiptap/extension-list'
 import {
   DEFAULT_BULLET_STYLE,
@@ -18,6 +18,9 @@ declare module '@tiptap/core' {
 
 /**
  * Bullet list with a persisted marker style (`data-bullet` on `<ul>`).
+ *
+ * Note: TipTap's `updateAttributes` does not walk ancestors for an empty
+ * caret selection, so style changes must use `findParentNode` + `setNodeMarkup`.
  */
 export const StyledBulletList = BulletList.extend({
   addAttributes() {
@@ -47,8 +50,9 @@ export const StyledBulletList = BulletList.extend({
       /** Toolbar main button / shortcut: off if any bullet list, else on with default style. */
       toggleBulletList:
         () =>
-        ({ commands, editor }) => {
-          if (editor.isActive(this.name)) {
+        ({ commands, state }) => {
+          const parent = findParentNode((node) => node.type.name === this.name)(state.selection)
+          if (parent) {
             return commands.toggleList(
               this.name,
               this.options.itemTypeName,
@@ -61,13 +65,20 @@ export const StyledBulletList = BulletList.extend({
       /** Apply a marker style (turn on or change); no-op if already that style. */
       toggleBulletListStyle:
         (listStyleType: BulletStyleId) =>
-        ({ commands, editor }) => {
-          if (editor.isActive(this.name)) {
+        ({ tr, state, dispatch, commands }) => {
+          const parent = findParentNode((node) => node.type.name === this.name)(state.selection)
+
+          if (parent) {
             const current =
-              (editor.getAttributes(this.name).listStyleType as string | undefined) ||
-              DEFAULT_BULLET_STYLE
+              (parent.node.attrs.listStyleType as string | undefined) || DEFAULT_BULLET_STYLE
             if (current === listStyleType) return true
-            return commands.updateAttributes(this.name, { listStyleType })
+            if (dispatch) {
+              tr.setNodeMarkup(parent.pos, undefined, {
+                ...parent.node.attrs,
+                listStyleType,
+              })
+            }
+            return true
           }
 
           return commands.toggleList(
