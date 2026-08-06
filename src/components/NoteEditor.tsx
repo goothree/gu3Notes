@@ -4,7 +4,6 @@ import { TextStyle } from '@tiptap/extension-text-style'
 import { Color } from '@tiptap/extension-color'
 import { FontFamily } from '@tiptap/extension-font-family'
 import Highlight from '@tiptap/extension-highlight'
-import Underline from '@tiptap/extension-underline'
 import Placeholder from '@tiptap/extension-placeholder'
 import { useEffect, useRef } from 'react'
 import type { Note } from '../types'
@@ -35,7 +34,6 @@ export function NoteEditor({ note, onChange }: NoteEditorProps) {
       FontFamily,
       FontSize,
       Highlight.configure({ multicolor: true }),
-      Underline,
       Placeholder.configure({
         placeholder: 'Start writing…',
       }),
