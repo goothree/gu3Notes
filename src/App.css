@@ -346,8 +346,8 @@
 }
 
 .bullet-menu-chevron {
-  min-width: 1.15rem;
-  padding: 0 0.15rem;
+  min-width: 1.6rem;
+  padding: 0 0.3rem;
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
   border-left: 1px solid transparent;
