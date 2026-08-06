@@ -26,3 +26,11 @@ npm run dev
 npm run build
 npm run preview
 ```
+
+## Hosting
+
+Published via GitHub Pages (same style as [theguthries](https://goothree.github.io/theguthries/)):
+
+**https://goothree.github.io/gu3Notes/**
+
+Enable Pages once: **Settings → Pages → Source: GitHub Actions**. After that, every push to `main` rebuilds and deploys the site.
