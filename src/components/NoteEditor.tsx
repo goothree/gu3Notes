@@ -7,11 +7,13 @@ import Underline from '@tiptap/extension-underline'
 import Placeholder from '@tiptap/extension-placeholder'
 import { useEffect, useRef } from 'react'
 import type { Note } from '../types'
+import { DEFAULT_NOTE_FONT } from '../lib/systemFonts'
+import { FontBar } from './FontBar'
 import { Toolbar } from './Toolbar'
 
 interface NoteEditorProps {
   note: Note
-  onChange: (patch: Partial<Pick<Note, 'title' | 'content'>>) => void
+  onChange: (patch: Partial<Pick<Note, 'title' | 'content' | 'fontFamily'>>) => void
 }
 
 export function NoteEditor({ note, onChange }: NoteEditorProps) {
@@ -53,6 +55,8 @@ export function NoteEditor({ note, onChange }: NoteEditorProps) {
     }
   }, [note.id, note.content, editor])
 
+  const fontFamily = note.fontFamily || DEFAULT_NOTE_FONT
+
   return (
     <div className="editor-pane">
       <input
@@ -62,9 +66,14 @@ export function NoteEditor({ note, onChange }: NoteEditorProps) {
         placeholder="Untitled"
         aria-label="Note title"
       />
+      <FontBar
+        value={fontFamily}
+        onChange={(next) => onChange({ fontFamily: next })}
+      />
       <Toolbar editor={editor} />
       <div
         className="editor-surface"
+        style={{ ['--note-font' as string]: fontFamily }}
         onMouseDown={(e) => {
           if ((e.target as HTMLElement).closest('.ProseMirror')) return
           e.preventDefault()

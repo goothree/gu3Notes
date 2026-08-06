@@ -65,7 +65,8 @@ export function useNotes() {
     [activeId],
   )
 
-  const updateNote = useCallback((id: string, patch: Partial<Pick<Note, 'title' | 'content'>>) => {
+  const updateNote = useCallback(
+    (id: string, patch: Partial<Pick<Note, 'title' | 'content' | 'fontFamily'>>) => {
     setNotes((prev) =>
       prev.map((n) =>
         n.id === id
@@ -77,7 +78,8 @@ export function useNotes() {
           : n,
       ),
     )
-  }, [])
+  },
+  [])
 
   const selectNote = useCallback((id: string) => {
     setActiveId(id)

@@ -2,6 +2,8 @@ export interface Note {
   id: string
   title: string
   content: string
+  /** CSS font-family for the note body; empty means the app default */
+  fontFamily?: string
   updatedAt: number
   createdAt: number
 }
