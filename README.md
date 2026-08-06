@@ -2,6 +2,10 @@
 
 A rich note-taking app with full text editing — character colors, highlights, bullets, headings, and more. Notes are saved in your browser.
 
+## Live site
+
+**https://goothree.github.io/gu3Notes/**
+
 ## Features
 
 - Create, search, and delete notes
@@ -27,10 +31,15 @@ npm run build
 npm run preview
 ```
 
-## Hosting
+## GitHub Pages
 
-Published via GitHub Pages (same style as [theguthries](https://goothree.github.io/theguthries/)):
+Static site files are in `docs/` (same branch-deploy model as [theguthries](https://goothree.github.io/theguthries/)).
 
-**https://goothree.github.io/gu3Notes/**
+Pages settings: **Deploy from a branch** → `main` / `/docs`.
 
-Enable Pages once: **Settings → Pages → Source: GitHub Actions**. After that, every push to `main` rebuilds and deploys the site.
+After changing the app, rebuild and refresh `docs/`:
+
+```bash
+npm run build
+rm -rf docs && mkdir docs && cp -a dist/. docs/ && cp docs/index.html docs/404.html && touch docs/.nojekyll
+```
