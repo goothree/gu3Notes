@@ -33,13 +33,10 @@ npm run preview
 
 ## GitHub Pages
 
-Static site files are in `docs/` (same branch-deploy model as [theguthries](https://goothree.github.io/theguthries/)).
+Published at **https://goothree.github.io/gu3Notes/**
 
-Pages settings: **Deploy from a branch** → `main` / `/docs`.
+CI builds with **Node.js 24** and deploys via GitHub Actions (`.github/workflows/deploy-pages.yml`).
 
-After changing the app, rebuild and refresh `docs/`:
+Pages settings: **Settings → Pages → Source: GitHub Actions**.
 
-```bash
-npm run build
-rm -rf docs && mkdir docs && cp -a dist/. docs/ && cp docs/index.html docs/404.html && touch docs/.nojekyll
-```
+A `docs/` copy is also kept as a fallback for branch-based publishing (`main` / `/docs`).
