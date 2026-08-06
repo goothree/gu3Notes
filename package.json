@@ -12,8 +12,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "typecheck": "tsc -b",
-    "deploy": "npx wrangler pages deploy docs --project-name=gu3notes",
-    "deploy:preview": "npx wrangler pages deploy docs --project-name=gu3notes"
+    "deploy": "wrangler pages deploy docs --project-name gu3notes",
+    "deploy:preview": "wrangler pages deploy docs --project-name gu3notes"
   },
   "dependencies": {
     "@tiptap/extension-color": "^3.29.2",
