@@ -4,27 +4,30 @@ A rich note-taking app with full text editing — character colors, highlights, 
 
 ## Hosting (Cloudflare Pages)
 
-Same approach as theguthries — usually deploys in under a minute.
+Same model as theguthries: **no build step** — Cloudflare just publishes the `docs/` folder.
 
-1. Open [dash.cloudflare.com](https://dash.cloudflare.com)
-2. **Workers & Pages** → **Create** → **Pages** → **Connect to Git**
-3. Select the **gu3Notes** repo
-4. Build settings:
-   - **Framework preset:** Vite (or None)
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-   - **Root directory:** `/` (leave blank)
-5. Under **Environment variables** (Production), add:
-   - `NODE_VERSION` = `22`
-6. **Save and Deploy**
+### Connect / fix the project
 
-You should get a URL like `https://gu3notes.pages.dev`.
+1. [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → your **gu3Notes** project  
+2. **Settings → Builds & deployments → Build configurations → Edit**  
+3. Set exactly:
+   - **Framework preset:** `None`
+   - **Build command:** *(leave empty)*
+   - **Build output directory:** `docs`
+   - **Root directory:** *(leave empty)*
+4. **Save** → **Deployments → Retry deployment** (or create a new deployment)
 
-### If a deploy fails
-Open the failed build → **View build log**. Common fixes:
-- Set `NODE_VERSION=22` (do not leave Cloudflare on Node 18)
-- Confirm output directory is exactly `dist`
-- Retry deploy after this repo’s latest `main` is connected
+You should get `https://gu3notes.pages.dev` in about a minute.
+
+### After changing the app
+
+Rebuild and refresh `docs/` on `main`:
+
+```bash
+npm run build
+rm -rf docs && mkdir docs && cp -a dist/. docs/ && cp docs/index.html docs/404.html
+printf '/*    /index.html   200\n' > docs/_redirects
+```
 
 ## Features
 
