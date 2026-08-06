@@ -12,8 +12,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "typecheck": "tsc -b",
-    "deploy": "wrangler pages deploy docs --project-name gu3notes",
-    "deploy:preview": "wrangler pages deploy docs --project-name gu3notes"
+    "deploy": "bash scripts/cf-deploy.sh",
+    "deploy:preview": "bash scripts/cf-deploy.sh"
   },
   "dependencies": {
     "@tiptap/extension-color": "^3.29.2",

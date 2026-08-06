@@ -16,7 +16,8 @@ Fill the create/settings form **exactly** like this:
 | **API Token** | custom token with **Account → Cloudflare Pages → Edit** |
 | **Variables** | leave empty |
 
-Do **not** type `wrangler pages deploy ...` into the form yourself — `npm run deploy` already has the correct flags (avoids the `-- project-name` spacing bug).
+Do **not** type a long `wrangler pages deploy ...` line into the form — use `npm run deploy`.
+That script creates the `gu3notes` Pages project if needed, then publishes the `docs/` folder.
 
 ### API token
 https://dash.cloudflare.com/profile/api-tokens → Create Token → Custom token:
@@ -25,6 +26,8 @@ https://dash.cloudflare.com/profile/api-tokens → Create Token → Custom token
 - Account Resources: include your account
 
 If deploy still says `Authentication error [code: 10000]`, the token is missing Pages Edit.
+
+If deploy says the project does not exist, retry after this latest `main` (auto-create is included).
 
 ## Features
 
