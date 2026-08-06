@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { Editor } from '@tiptap/react'
 import type { HighlightColor, TextColor } from '../types'
+import { FontMenu } from './FontMenu'
 
 const TEXT_COLORS: { value: TextColor; label: string }[] = [
   { value: '#1a1a1a', label: 'Ink' },
@@ -21,6 +22,8 @@ const HIGHLIGHTS: { value: HighlightColor; label: string }[] = [
 
 interface ToolbarProps {
   editor: Editor | null
+  fontFamily?: string
+  onFontChange?: (fontFamily: string) => void
 }
 
 function ToolbarButton({
@@ -52,7 +55,7 @@ function ToolbarButton({
   )
 }
 
-export function Toolbar({ editor }: ToolbarProps) {
+export function Toolbar({ editor, fontFamily, onFontChange }: ToolbarProps) {
   if (!editor) return null
 
   return (
@@ -77,6 +80,9 @@ export function Toolbar({ editor }: ToolbarProps) {
       <div className="toolbar-divider" />
 
       <div className="toolbar-group">
+        {onFontChange && (
+          <FontMenu value={fontFamily} onChange={onFontChange} />
+        )}
         <ToolbarButton
           label="Bold"
           active={editor.isActive('bold')}
