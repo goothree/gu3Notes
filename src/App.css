@@ -330,6 +330,96 @@
   color: var(--accent-deep);
 }
 
+.bullet-menu {
+  position: relative;
+}
+
+.bullet-menu-split {
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.bullet-menu-main {
+  min-width: 2.15rem;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.bullet-menu-chevron {
+  min-width: 1.15rem;
+  padding: 0 0.15rem;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: 1px solid transparent;
+}
+
+.bullet-menu-split:hover .bullet-menu-chevron,
+.bullet-menu-chevron.is-active {
+  border-left-color: rgba(15, 118, 110, 0.15);
+}
+
+.bullet-menu-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.bullet-menu-glyph {
+  font-size: 0.72rem;
+  line-height: 1;
+  width: 0.7rem;
+  text-align: center;
+}
+
+.bullet-menu-lines {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bullet-menu-lines > span {
+  display: block;
+  width: 0.65rem;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.85;
+}
+
+.bullet-menu-list {
+  min-width: 11rem;
+}
+
+.bullet-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.bullet-menu-item-glyph {
+  width: 1.1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.bullet-menu-item-label {
+  flex: 1;
+}
+
+.bullet-menu-item-default {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+  opacity: 0.85;
+}
+
+.bullet-menu-item.is-active-style:not(.is-selected) {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
 .toolbar-divider {
   width: 1px;
   height: 1.4rem;
@@ -480,6 +570,38 @@
 .prose-editor ol {
   margin: 0 0 0.85rem;
   padding-left: 1.4rem;
+}
+
+.prose-editor ul[data-bullet='disc'] {
+  list-style-type: disc;
+}
+
+.prose-editor ul[data-bullet='circle'] {
+  list-style-type: circle;
+}
+
+.prose-editor ul[data-bullet='square'] {
+  list-style-type: square;
+}
+
+.prose-editor ul[data-bullet='dash'] > li::marker {
+  content: '–  ';
+}
+
+.prose-editor ul[data-bullet='arrow'] > li::marker {
+  content: '→  ';
+}
+
+.prose-editor ul[data-bullet='check'] > li::marker {
+  content: '✓  ';
+}
+
+.prose-editor ul[data-bullet='star'] > li::marker {
+  content: '★  ';
+}
+
+.prose-editor ul[data-bullet='diamond'] > li::marker {
+  content: '◆  ';
 }
 
 .prose-editor li {
