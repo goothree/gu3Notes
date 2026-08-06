@@ -40,6 +40,7 @@ function ToolbarButton({
     <button
       type="button"
       className={`toolbar-btn${active ? ' is-active' : ''}`}
+      onMouseDown={(e) => e.preventDefault()}
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
@@ -170,6 +171,7 @@ export function Toolbar({ editor }: ToolbarProps) {
             style={{ backgroundColor: c.value }}
             aria-label={`Text color ${c.label}`}
             title={c.label}
+            onMouseDown={(e) => e.preventDefault()}
             onClick={() => editor.chain().focus().setColor(c.value).run()}
           />
         ))}
@@ -178,6 +180,7 @@ export function Toolbar({ editor }: ToolbarProps) {
           className="toolbar-btn subtle"
           aria-label="Clear text color"
           title="Clear color"
+          onMouseDown={(e) => e.preventDefault()}
           onClick={() => editor.chain().focus().unsetColor().run()}
         >
           ×
@@ -196,6 +199,7 @@ export function Toolbar({ editor }: ToolbarProps) {
             style={{ backgroundColor: c.value }}
             aria-label={`Highlight ${c.label}`}
             title={c.label}
+            onMouseDown={(e) => e.preventDefault()}
             onClick={() =>
               editor.chain().focus().toggleHighlight({ color: c.value }).run()
             }
@@ -206,6 +210,7 @@ export function Toolbar({ editor }: ToolbarProps) {
           className="toolbar-btn subtle"
           aria-label="Clear highlight"
           title="Clear highlight"
+          onMouseDown={(e) => e.preventDefault()}
           onClick={() => editor.chain().focus().unsetHighlight().run()}
         >
           ×

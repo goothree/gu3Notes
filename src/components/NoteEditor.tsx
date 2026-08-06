@@ -20,6 +20,7 @@ export function NoteEditor({ note, onChange }: NoteEditorProps) {
   onChangeRef.current = onChange
 
   const editor = useEditor({
+    immediatelyRender: false,
     extensions: [
       StarterKit.configure({
         heading: { levels: [1, 2, 3] },
@@ -62,7 +63,14 @@ export function NoteEditor({ note, onChange }: NoteEditorProps) {
         aria-label="Note title"
       />
       <Toolbar editor={editor} />
-      <div className="editor-surface">
+      <div
+        className="editor-surface"
+        onMouseDown={(e) => {
+          if ((e.target as HTMLElement).closest('.ProseMirror')) return
+          e.preventDefault()
+          editor?.chain().focus('end').run()
+        }}
+      >
         <EditorContent editor={editor} />
       </div>
     </div>
