@@ -1,7 +1,7 @@
 import { findParentNode, wrappingInputRule } from '@tiptap/core'
 import { BulletList, bulletListInputRegex } from '@tiptap/extension-list'
+import { Plugin, PluginKey } from '@tiptap/pm/state'
 import {
-  DEFAULT_BULLET_STYLE,
   getDefaultBulletStyle,
   isBulletStyleId,
   type BulletStyleId,
@@ -16,30 +16,33 @@ declare module '@tiptap/core' {
   }
 }
 
+function resolveStyle(value: unknown): BulletStyleId {
+  if (typeof value === 'string' && isBulletStyleId(value)) return value
+  return getDefaultBulletStyle()
+}
+
 /**
  * Bullet list with a persisted marker style (`data-bullet` on `<ul>`).
  *
- * Note: TipTap's `updateAttributes` does not walk ancestors for an empty
- * caret selection, so style changes must use `findParentNode` + `setNodeMarkup`.
+ * Nested lists created by Tab/`sinkListItem` get schema default attrs (null),
+ * so a plugin materializes the user's saved default onto any new list that
+ * still has a null style — same paradigm as top-level lists.
  */
 export const StyledBulletList = BulletList.extend({
   addAttributes() {
     return {
       listStyleType: {
-        default: DEFAULT_BULLET_STYLE,
+        // null = unset; filled in from the saved default (including after indent)
+        default: null,
         parseHTML: (element: HTMLElement) => {
           const fromData = element.getAttribute('data-bullet')
           if (fromData && isBulletStyleId(fromData)) return fromData
           const css = element.style.listStyleType
           if (css && isBulletStyleId(css)) return css
-          return DEFAULT_BULLET_STYLE
+          return null
         },
         renderHTML: (attributes: { listStyleType?: string | null }) => {
-          const style =
-            attributes.listStyleType && isBulletStyleId(attributes.listStyleType)
-              ? attributes.listStyleType
-              : DEFAULT_BULLET_STYLE
-          return { 'data-bullet': style }
+          return { 'data-bullet': resolveStyle(attributes.listStyleType) }
         },
       },
     }
@@ -62,15 +65,14 @@ export const StyledBulletList = BulletList.extend({
           return commands.toggleBulletListStyle(getDefaultBulletStyle())
         },
 
-      /** Apply a marker style (turn on or change); no-op if already that style. */
+      /** Apply a marker style to the innermost list (incl. indented); no-op if already set. */
       toggleBulletListStyle:
         (listStyleType: BulletStyleId) =>
         ({ tr, state, dispatch, commands }) => {
           const parent = findParentNode((node) => node.type.name === this.name)(state.selection)
 
           if (parent) {
-            const current =
-              (parent.node.attrs.listStyleType as string | undefined) || DEFAULT_BULLET_STYLE
+            const current = resolveStyle(parent.node.attrs.listStyleType)
             if (current === listStyleType) return true
             if (dispatch) {
               tr.setNodeMarkup(parent.pos, undefined, {
@@ -97,6 +99,34 @@ export const StyledBulletList = BulletList.extend({
         find: bulletListInputRegex,
         type: this.type,
         getAttributes: () => ({ listStyleType: getDefaultBulletStyle() }),
+      }),
+    ]
+  },
+
+  addProseMirrorPlugins() {
+    return [
+      new Plugin({
+        key: new PluginKey('bulletListDefaultStyle'),
+        appendTransaction: (transactions, _oldState, newState) => {
+          if (!transactions.some((transaction) => transaction.docChanged)) return null
+
+          const style = getDefaultBulletStyle()
+          let tr = newState.tr
+          let modified = false
+
+          newState.doc.descendants((node, pos) => {
+            if (node.type.name !== this.name) return
+            // Only fill in unset styles (e.g. nested lists from sinkListItem)
+            if (node.attrs.listStyleType != null) return
+            tr = tr.setNodeMarkup(pos, undefined, {
+              ...node.attrs,
+              listStyleType: style,
+            })
+            modified = true
+          })
+
+          return modified ? tr : null
+        },
       }),
     ]
   },
