@@ -18,9 +18,6 @@ export function BulletMenu({ editor }: BulletMenuProps) {
   const rootRef = useRef<HTMLDivElement>(null)
 
   const active = editor.isActive('bulletList')
-  const activeStyle = active
-    ? getBulletStyle(editor.getAttributes('bulletList').listStyleType as string | undefined).id
-    : null
   const preview = getBulletStyle(defaultStyle)
 
   useEffect(() => {
@@ -92,14 +89,13 @@ export function BulletMenu({ editor }: BulletMenuProps) {
         <ul className="font-menu-list bullet-menu-list" role="listbox" aria-label="Bullet styles">
           {BULLET_STYLES.map((style) => {
             const selected = style.id === defaultStyle
-            const inUse = style.id === activeStyle
             return (
               <li key={style.id} role="presentation">
                 <button
                   type="button"
                   role="option"
                   aria-selected={selected}
-                  className={`font-menu-item bullet-menu-item${selected ? ' is-selected' : ''}${inUse ? ' is-active-style' : ''}`}
+                  className={`font-menu-item bullet-menu-item${selected ? ' is-selected' : ''}`}
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => chooseStyle(style.id)}
                 >
@@ -107,7 +103,6 @@ export function BulletMenu({ editor }: BulletMenuProps) {
                     {style.glyph}
                   </span>
                   <span className="bullet-menu-item-label">{style.label}</span>
-                  {selected && <span className="bullet-menu-item-default">Default</span>}
                 </button>
               </li>
             )

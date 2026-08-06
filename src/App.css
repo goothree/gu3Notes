@@ -407,19 +407,6 @@
   flex: 1;
 }
 
-.bullet-menu-item-default {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--accent-deep);
-  opacity: 0.85;
-}
-
-.bullet-menu-item.is-active-style:not(.is-selected) {
-  box-shadow: inset 2px 0 0 var(--accent);
-}
-
 .toolbar-divider {
   width: 1px;
   height: 1.4rem;
@@ -584,24 +571,54 @@
   list-style-type: square;
 }
 
-.prose-editor ul[data-bullet='dash'] > li::marker {
-  content: '–  ';
+/* Custom glyphs: ::marker { content } is unreliable; use ::before instead */
+.prose-editor ul[data-bullet='dash'],
+.prose-editor ul[data-bullet='arrow'],
+.prose-editor ul[data-bullet='check'],
+.prose-editor ul[data-bullet='star'],
+.prose-editor ul[data-bullet='diamond'] {
+  list-style: none;
 }
 
-.prose-editor ul[data-bullet='arrow'] > li::marker {
-  content: '→  ';
+.prose-editor ul[data-bullet='dash'] > li,
+.prose-editor ul[data-bullet='arrow'] > li,
+.prose-editor ul[data-bullet='check'] > li,
+.prose-editor ul[data-bullet='star'] > li,
+.prose-editor ul[data-bullet='diamond'] > li {
+  position: relative;
 }
 
-.prose-editor ul[data-bullet='check'] > li::marker {
-  content: '✓  ';
+.prose-editor ul[data-bullet='dash'] > li::before,
+.prose-editor ul[data-bullet='arrow'] > li::before,
+.prose-editor ul[data-bullet='check'] > li::before,
+.prose-editor ul[data-bullet='star'] > li::before,
+.prose-editor ul[data-bullet='diamond'] > li::before {
+  position: absolute;
+  left: -1.25rem;
+  width: 1.15rem;
+  text-align: center;
+  color: inherit;
+  line-height: inherit;
 }
 
-.prose-editor ul[data-bullet='star'] > li::marker {
-  content: '★  ';
+.prose-editor ul[data-bullet='dash'] > li::before {
+  content: '–';
 }
 
-.prose-editor ul[data-bullet='diamond'] > li::marker {
-  content: '◆  ';
+.prose-editor ul[data-bullet='arrow'] > li::before {
+  content: '→';
+}
+
+.prose-editor ul[data-bullet='check'] > li::before {
+  content: '✓';
+}
+
+.prose-editor ul[data-bullet='star'] > li::before {
+  content: '★';
+}
+
+.prose-editor ul[data-bullet='diamond'] > li::before {
+  content: '◆';
 }
 
 .prose-editor li {
