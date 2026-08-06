@@ -33,7 +33,7 @@ If deploy says the project does not exist, retry after this latest `main` (auto-
 
 - Create, search, and delete notes
 - Rich text editing powered by TipTap
-- System font picker (fonts installed on the device)
+- Font & size toolbar controls (apply to selection / typed text; system fonts)
 - Text color and multicolor highlight
 - Bullet and numbered lists
 - Bold, italic, underline, strikethrough
