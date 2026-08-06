@@ -8,7 +8,6 @@ import Placeholder from '@tiptap/extension-placeholder'
 import { useEffect, useRef } from 'react'
 import type { Note } from '../types'
 import { DEFAULT_NOTE_FONT } from '../lib/systemFonts'
-import { FontBar } from './FontBar'
 import { Toolbar } from './Toolbar'
 
 interface NoteEditorProps {
@@ -66,11 +65,11 @@ export function NoteEditor({ note, onChange }: NoteEditorProps) {
         placeholder="Untitled"
         aria-label="Note title"
       />
-      <FontBar
-        value={fontFamily}
-        onChange={(next) => onChange({ fontFamily: next })}
+      <Toolbar
+        editor={editor}
+        fontFamily={fontFamily}
+        onFontChange={(next) => onChange({ fontFamily: next })}
       />
-      <Toolbar editor={editor} />
       <div
         className="editor-surface"
         style={{ ['--note-font' as string]: fontFamily }}
