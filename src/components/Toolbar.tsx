@@ -1,7 +1,15 @@
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import type { Editor } from '@tiptap/react'
 import type { HighlightColor, TextColor } from '../types'
+import {
+  DEFAULT_FONT_SIZE,
+  parseFontSize,
+  toFontSizeCss,
+  type FontSizePx,
+} from '../lib/fontSizes'
+import { DEFAULT_NOTE_FONT } from '../lib/systemFonts'
 import { FontMenu } from './FontMenu'
+import { SizeMenu } from './SizeMenu'
 
 const TEXT_COLORS: { value: TextColor; label: string }[] = [
   { value: '#1a1a1a', label: 'Ink' },
@@ -22,8 +30,21 @@ const HIGHLIGHTS: { value: HighlightColor; label: string }[] = [
 
 interface ToolbarProps {
   editor: Editor | null
-  fontFamily?: string
-  onFontChange?: (fontFamily: string) => void
+}
+
+/** Keep toolbar in sync with caret/selection mark changes. */
+function useEditorTick(editor: Editor | null) {
+  const [, setTick] = useState(0)
+  useEffect(() => {
+    if (!editor) return
+    const update = () => setTick((t) => t + 1)
+    editor.on('selectionUpdate', update)
+    editor.on('transaction', update)
+    return () => {
+      editor.off('selectionUpdate', update)
+      editor.off('transaction', update)
+    }
+  }, [editor])
 }
 
 function ToolbarButton({
@@ -55,8 +76,24 @@ function ToolbarButton({
   )
 }
 
-export function Toolbar({ editor, fontFamily, onFontChange }: ToolbarProps) {
+export function Toolbar({ editor }: ToolbarProps) {
+  useEditorTick(editor)
   if (!editor) return null
+
+  const textStyle = editor.getAttributes('textStyle') as {
+    fontFamily?: string | null
+    fontSize?: string | null
+  }
+  const fontFamily = textStyle.fontFamily || DEFAULT_NOTE_FONT
+  const fontSize = parseFontSize(textStyle.fontSize ?? DEFAULT_FONT_SIZE)
+
+  const setFontFamily = (next: string) => {
+    editor.chain().focus().setFontFamily(next).run()
+  }
+
+  const setFontSize = (next: FontSizePx) => {
+    editor.chain().focus().setFontSize(toFontSizeCss(next)).run()
+  }
 
   return (
     <div className="toolbar" role="toolbar" aria-label="Formatting">
@@ -79,10 +116,14 @@ export function Toolbar({ editor, fontFamily, onFontChange }: ToolbarProps) {
 
       <div className="toolbar-divider" />
 
+      <div className="toolbar-group" aria-label="Font and size">
+        <FontMenu value={fontFamily} onChange={setFontFamily} />
+        <SizeMenu size={fontSize} fontFamily={fontFamily} onChange={setFontSize} />
+      </div>
+
+      <div className="toolbar-divider" />
+
       <div className="toolbar-group">
-        {onFontChange && (
-          <FontMenu value={fontFamily} onChange={onFontChange} />
-        )}
         <ToolbarButton
           label="Bold"
           active={editor.isActive('bold')}

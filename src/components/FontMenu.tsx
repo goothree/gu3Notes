@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { DEFAULT_NOTE_FONT, getSystemFonts } from '../lib/systemFonts'
 
 interface FontMenuProps {
-  value?: string
+  value: string
   onChange: (fontFamily: string) => void
 }
 

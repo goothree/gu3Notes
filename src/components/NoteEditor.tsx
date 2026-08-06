@@ -2,17 +2,18 @@ import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import { TextStyle } from '@tiptap/extension-text-style'
 import { Color } from '@tiptap/extension-color'
+import { FontFamily } from '@tiptap/extension-font-family'
 import Highlight from '@tiptap/extension-highlight'
 import Underline from '@tiptap/extension-underline'
 import Placeholder from '@tiptap/extension-placeholder'
 import { useEffect, useRef } from 'react'
 import type { Note } from '../types'
-import { DEFAULT_NOTE_FONT } from '../lib/systemFonts'
+import { FontSize } from '../extensions/FontSize'
 import { Toolbar } from './Toolbar'
 
 interface NoteEditorProps {
   note: Note
-  onChange: (patch: Partial<Pick<Note, 'title' | 'content' | 'fontFamily'>>) => void
+  onChange: (patch: Partial<Pick<Note, 'title' | 'content'>>) => void
 }
 
 export function NoteEditor({ note, onChange }: NoteEditorProps) {
@@ -28,6 +29,8 @@ export function NoteEditor({ note, onChange }: NoteEditorProps) {
       }),
       TextStyle,
       Color,
+      FontFamily,
+      FontSize,
       Highlight.configure({ multicolor: true }),
       Underline,
       Placeholder.configure({
@@ -54,8 +57,6 @@ export function NoteEditor({ note, onChange }: NoteEditorProps) {
     }
   }, [note.id, note.content, editor])
 
-  const fontFamily = note.fontFamily || DEFAULT_NOTE_FONT
-
   return (
     <div className="editor-pane">
       <input
@@ -65,14 +66,9 @@ export function NoteEditor({ note, onChange }: NoteEditorProps) {
         placeholder="Untitled"
         aria-label="Note title"
       />
-      <Toolbar
-        editor={editor}
-        fontFamily={fontFamily}
-        onFontChange={(next) => onChange({ fontFamily: next })}
-      />
+      <Toolbar editor={editor} />
       <div
         className="editor-surface"
-        style={{ ['--note-font' as string]: fontFamily }}
         onMouseDown={(e) => {
           if ((e.target as HTMLElement).closest('.ProseMirror')) return
           e.preventDefault()
