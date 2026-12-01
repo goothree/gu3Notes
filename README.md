@@ -13,8 +13,16 @@ Add these **GitHub repo secrets** (Settings → Secrets and variables → Action
 
 | Secret | Value |
 | --- | --- |
-| `CLOUDFLARE_API_TOKEN` | Token with **Account → Cloudflare Pages → Edit** |
+| `CLOUDFLARE_API_TOKEN` | API token value only (see below) |
 | `CLOUDFLARE_ACCOUNT_ID` | `bbb8e2c90696d1b8b06b319b22d91272` |
+
+**Create the API token** at [Cloudflare API Tokens](https://dash.cloudflare.com/profile/api-tokens) → **Create Token** → **Create Custom Token**:
+
+- Permissions: **Account** → **Cloudflare Pages** → **Edit**
+- Account Resources: include your account
+- Copy the token **once** into the GitHub secret — paste only the token string (no `Bearer`, no quotes, no extra spaces/newlines)
+
+If deploy fails with `Invalid format for Authorization header` / code `6111`, the secret value is wrong or corrupted — edit `CLOUDFLARE_API_TOKEN` and paste a fresh token.
 
 Then open **Actions → Deploy to Cloudflare Pages → Run workflow** once to verify.
 
